@@ -12,7 +12,7 @@ audit each step.
 | `python3` | config rendering, memory MCP, harness | `sudo apt install python3` |
 | `node` + `npx` | MCP servers (jadx, browsermcp, chrome-devtools, memory) | `sudo apt install nodejs npm` |
 | `git` | clone | `sudo apt install git` |
-| `gh` | private repo auth | `sudo apt install gh && gh auth login` |
+| `gh` | optional convenience | `sudo apt install gh && gh auth login` |
 | `java` | Burp MCP (optional) | `sudo apt install openjdk-21-jre-headless` |
 | `uv` | Kinocut (optional) | `curl -LsSf https://astral.sh/uv/install.sh \| sh` |
 
@@ -21,16 +21,12 @@ Connect a model inside OpenCode with `/connect` after installation.
 ## 1. Get the files
 
 ```bash
-gh repo clone dhinesh2411/opencode-hackbot ~/opencode-hackbot
+git clone https://github.com/dhinesh2411/opencode-hackbot.git ~/opencode-hackbot
 cd ~/opencode-hackbot
 ```
 
-No GitHub access on the new machine? Copy the folder over USB/SSH, or use a
-personal access token:
-
-```bash
-git clone https://<TOKEN>@github.com/dhinesh2411/opencode-hackbot.git ~/opencode-hackbot
-```
+No network on the new machine? Copy the folder over USB/SSH and carry on from
+step 2 — nothing in the install requires GitHub at that point.
 
 ## 2. Create the config tree
 
@@ -40,8 +36,8 @@ mkdir -p ~/.config/opencode/{agents,commands,scripts,memory,skills}
 
 ## 3. Render the two JSON configs
 
-The templates use `__HOME__` and `__CONFIG_DIR__` so they are not tied to
-`/home/kali` or to the default config location:
+The templates use `__HOME__` and `__CONFIG_DIR__` so they are not tied to any
+particular home directory or to the default config location:
 
 ```bash
 for f in opencode.json opencode.jsonc; do

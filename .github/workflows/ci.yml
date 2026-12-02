@@ -1,0 +1,76 @@
+name: ci
+
+on:
+  push:
+    branches: [main]
+    tags: ["v*"]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+
+      - name: Shell syntax
+        run: |
+          set -e
+          # classify by shebang: context-budget-check.sh is Python despite the name
+          for f in install.sh scripts/*.sh bounty-harness/*.sh; do
+            head -1 "$f" | grep -q python && continue
+            echo "bash -n $f"
+            bash -n "$f"
+          done
+
+      - name: Python syntax
+        run: |
+          set -e
+          python3 -m py_compile scripts/render_config.py scripts/mcp_status.py \
+            scripts/context-budget-check.sh \
+            bounty-harness/route.py bounty-harness/advisor-check.py
+
+      - name: Render configs and validate JSON
+        run: |
+          set -e
+          mkdir -p "$RUNNER_TEMP/cfg"
+          HOME="$RUNNER_TEMP/home" \
+            python3 scripts/render_config.py --repo . --target "$RUNNER_TEMP/cfg"
+          python3 -m json.tool "$RUNNER_TEMP/cfg/opencode.json" > /dev/null
+          python3 -m json.tool "$RUNNER_TEMP/cfg/opencode.jsonc" > /dev/null
+          if grep -q "__HOME__\|__CONFIG_DIR__" "$RUNNER_TEMP/cfg/opencode.json"; then
+            echo "unrendered template tokens remain"; exit 1
+          fi
+
+      - name: Dry-run install writes nothing
+        run: |
+          set -e
+          mkdir -p "$RUNNER_TEMP/home"
+          HOME="$RUNNER_TEMP/home" \
+            OPENCODE_CONFIG_DIR="$RUNNER_TEMP/dry-cfg" \
+            BOUNTY_HARNESS_DIR="$RUNNER_TEMP/dry-harness" \
+            ./install.sh --dry-run --full-skills --no-backup
+          test -z "$(find "$RUNNER_TEMP/dry-cfg" -mindepth 1 2>/dev/null)"
+          test -z "$(find "$RUNNER_TEMP/dry-harness" -mindepth 1 2>/dev/null)"
+
+      - name: Harness selftest
+        run: |
+          set -e
+          cd bounty-harness
+          python3 route.py selftest
+
+      - name: Secret scan
+        uses: gitleaks/gitleaks-action@v2
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}

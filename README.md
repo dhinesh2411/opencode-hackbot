@@ -1,12 +1,18 @@
 # opencode-hackbot
 
+[![ci](https://github.com/dhinesh2411/opencode-hackbot/actions/workflows/ci.yml/badge.svg)](https://github.com/dhinesh2411/opencode-hackbot/actions/workflows/ci.yml)
+[![license: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
+[![opencode: v2](https://img.shields.io/badge/opencode-v2-black.svg)](https://opencode.ai)
+
 Portable **OpenCode** setup for autonomous, authorized bug-bounty hunting:
 agents, slash commands, ~199 curated skills, MCP configuration, and the
 multi-model bounty harness. Clone it on a new machine and get the same workspace
 without rebuilding configs by hand.
 
-> Authorized testing only. The agents enforce scope, evidence and reporting
-> discipline; you are still responsible for the program's rules and the law.
+> **Authorized testing only.** Every skill and agent here assumes you have
+> written permission for the target and that you follow the program's rules and
+> the law. The agents enforce scope, evidence and reporting discipline; legal
+> responsibility remains yours.
 
 ---
 
@@ -50,7 +56,7 @@ only if you do not already have one.
 
 **Optional (each MCP auto-disables if its dependency is missing)**
 
-- `gh` — private clone / repo access
+- `gh` — convenience for cloning / opening the repo
 - `java` — Burp MCP bridge
 - `uv`/`uvx` — Kinocut video MCP
 - Chrome + BrowserMCP extension — `browsermcp`
@@ -68,12 +74,11 @@ On the new machine:
 # 1. Install OpenCode
 curl -fsSL https://opencode.ai/v2/install | bash
 
-# 2. Authenticate GitHub (needed because this repo is private)
-gh auth login
-
-# 3. Clone and install
-gh repo clone dhinesh2411/opencode-hackbot ~/opencode-hackbot
+# 2. Clone (public repo — git is enough; gh is optional)
+git clone https://github.com/dhinesh2411/opencode-hackbot.git ~/opencode-hackbot
 cd ~/opencode-hackbot
+
+# 3. Install
 ./install.sh
 
 # 4. Check everything
@@ -121,9 +126,10 @@ prompt into a fresh session. The autonomous agent will do the setup and verify i
 ```text
 You are setting up my OpenCode bug-bounty workspace on a fresh machine.
 
-1. Check `gh auth status`; if not authenticated, stop and tell me to run
-   `gh auth login`, then continue after I confirm.
-2. Clone https://github.com/dhinesh2411/opencode-hackbot to ~/opencode-hackbot.
+1. Check that `git` and `python3` exist; install them with the system package
+   manager if missing.
+2. Clone https://github.com/dhinesh2411/opencode-hackbot to ~/opencode-hackbot
+   (it is public, so no authentication is needed).
 3. Read its README.md, then run ./install.sh (use --with-video only if I ask).
 4. Read docs/MCP.md. For every MCP marked optional, check whether its command
    or path exists; do NOT enable an MCP whose dependency is missing.
@@ -142,12 +148,11 @@ Use this if you prefer to place files yourself or the installer cannot run.
 
 ```bash
 # 0. prerequisites
-sudo apt update && sudo apt install -y git gh python3 nodejs npm openjdk-21-jre-headless
+sudo apt update && sudo apt install -y git python3 nodejs npm openjdk-21-jre-headless
 curl -fsSL https://opencode.ai/v2/install | bash
-gh auth login
 
 # 1. clone
-gh repo clone dhinesh2411/opencode-hackbot ~/opencode-hackbot
+git clone https://github.com/dhinesh2411/opencode-hackbot.git ~/opencode-hackbot
 cd ~/opencode-hackbot
 
 # 2. config directory
@@ -318,7 +323,7 @@ opencode run --agent bugbounty "Read agents/bugbounty.md §0 only and list the s
 | Symptom | Fix |
 |---|---|
 | `opencode: command not found` | `curl -fsSL https://opencode.ai/v2/install \| bash`, then reopen the shell |
-| private clone fails | `gh auth login`, or use a PAT: `git clone https://<token>@github.com/dhinesh2411/opencode-hackbot.git` |
+| clone fails | check network access to github.com; if you forked it, clone your fork |
 | MCP shows `BROKEN` | install the dependency from `docs/MCP.md`, or keep it disabled |
 | `skills` not listed | check `~/.config/opencode/skills/<name>/SKILL.md` exists and frontmatter is valid YAML |
 | compaction loops / huge baseline | run `python3 ~/.config/opencode/scripts/context-budget-check.sh`; remove unused skills |
@@ -327,6 +332,30 @@ opencode run --agent bugbounty "Read agents/bugbounty.md §0 only and list the s
 
 ---
 
-## License / use
+## Contributing
 
-Private workspace backup. Use only against systems you are authorized to test.
+Issues and pull requests are welcome — new `hunt-*` skills, MCP recipes, harness
+fixes, doc improvements.
+
+- One skill per directory; keep `SKILL.md` frontmatter short (the catalog is
+  injected into every turn, so long descriptions cost everyone context).
+- Never commit target data, findings, evidence, cookies, tokens or credentials.
+- Before opening a PR: `./scripts/doctor.sh` and
+  `gitleaks detect --config .gitleaks.toml`.
+- CI must pass: shell/Python syntax, config rendering, dry-run install, harness
+  selftest, and the secret scan.
+
+See [`NOTICE.md`](NOTICE.md) before adding third-party material.
+
+---
+
+## License
+
+**MIT** for the original work — installer, scripts, agents, commands, harness,
+configuration templates and docs. See [`LICENSE`](LICENSE).
+
+Bundled skills are curated from public community collections and keep their
+upstream terms; see [`NOTICE.md`](NOTICE.md) and [`docs/SKILLS.md`](docs/SKILLS.md).
+
+Use this project only against systems you are authorized to test.
+

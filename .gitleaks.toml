@@ -1,0 +1,52 @@
+# gitleaks configuration for opencode-hackbot
+#
+# This repo intentionally ships offensive-security *documentation*: payload
+# examples, placeholder tokens, detection patterns and practice JWTs. They are
+# not credentials. Real leaked secrets must still fail the scan, so the
+# allowlist below is narrow: exact placeholder strings plus the handful of
+# files whose purpose is to list secret *shapes*.
+
+title = "opencode-hackbot"
+
+[extend]
+useDefault = true
+
+[allowlist]
+description = "documented placeholders and payload examples, not credentials"
+regexTarget = "match"
+regexes = [
+  # curl examples against reserved/placeholder hosts
+  '''(?i)target\.com''',
+  '''(?i)example\.(com|org|net)''',
+  '''(?i)localhost''',
+  '''\$\{?(TARGET|HOST|URL|BASE)''',
+  # obvious placeholder auth values used in payloads
+  '''dGVzdDp0ZXN0''',                      # base64("test:test")
+  '''[A-Za-z0-9_]*_TOKEN\b''',             # ADMIN_TOKEN, USER_A_TOKEN, ...
+  '''YOUR_TOKEN''',
+  '''ghp_MINIMAL_SCOPE_TOKEN''',
+  '''user:apikey''',
+  '''admin:SENHA''',
+  '''user@vsphere\.local''',
+  '''administrator@vsphere\.local''',
+  # jwt.io / algorithm-confusion demo tokens (signed with "your-256-bit-secret")
+  '''eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9\.\.\.''',
+  '''eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9\.eyJzdWIiOiIxMjM0NTY3ODkwIn0\.dozjgNryP4J3jVmNHl0w5N_XgL0n3I9PlFUP0THsR8U''',
+  '''eyJhbGciOiJub25lIn0\.''',
+  '''ATATT3xFfGF0_''',                      # truncated Atlassian sample
+  # documented key-shape strings inside markdown/code
+  '''-----BEGIN (RSA |EC |OPENSSH )?PRIVATE KEY-----''',
+  # non-secret encodings used as examples
+  '''L3JlZ2lzdHJ5L3NlY3JldHM=''',           # base64("/registry/secrets")
+  '''ATTACKER_TOKEN|INVALID_TOKEN|USER_B_TOKEN|USER_TO_SERVER_TOKEN''',
+]
+
+paths = [
+  # files that exist to catalogue secret patterns / build scanners
+  '''skills/offensive-osint/references/secret-patterns\.md''',
+  '''skills/offensive-osint/references/helpers-and-automation\.md''',
+  '''skills/offensive-osint/scripts/secret_scan\.py''',
+  '''skills/js-secrets-extraction/scripts/scan_js\.py''',
+  # public webshell tool (Laudanum): default placeholder auth code, no server
+  '''skills/security-webshells/references/Web-Shells/.*''',
+]

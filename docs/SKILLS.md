@@ -167,7 +167,8 @@ the curated ones.
 
 ## Upstream sources (full restore)
 
-From `~/.agents/.skill-lock.json` on the source machine:
+The curated pack is a subset of these public collections. `restore-full-skills.sh`
+re-installs them all with `npx skills add`:
 
 | Repository | Skills |
 |---|---|

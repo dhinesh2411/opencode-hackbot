@@ -57,7 +57,7 @@ references an unmapped integration is NOT ready to run — mark the angle
 | Pack capability | Our equivalent / downgrade |
 |---|---|
 | Browser control (CDP fleet + leases) | `python-playwright` + `chromium-1234` binary (single session); BrowserMCP one-shot for bot-walled hosts. No lease fleet — one browser per slot, kill after use. |
-| Traffic capture (`mitmdump` flows) | BurpMCP / Reburp (`http://172.30.16.1:19090`) proxy history; HAR via chrome-devtools |
+| Traffic capture (`mitmdump` flows) | BurpMCP / Reburp (`http://<wsl-host>:19090`) proxy history; HAR via chrome-devtools |
 | OOB callbacks (`<YOUR_OOB_TOOL>`) | `interactsh-client` (FOUND); canary-only where policy demands |
 | Email/SMS verification | mail.tm temp mailboxes (600-perm cred files); researcher-owned numbers only — no fabricated identities |
 | CAPTCHA/anti-bot solver | Bounded: benign→inert→live trio to separate IP-flag from signature-block, then STOP and report honestly (never hammer, never rotate egress to evade) |

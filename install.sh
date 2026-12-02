@@ -223,7 +223,7 @@ Done. Next steps:
   1. Install OpenCode if needed:
        curl -fsSL https://opencode.ai/v2/install | bash
   2. Authenticate providers inside OpenCode:  opencode  ->  /connect
-  3. Authenticate GitHub CLI if you want private clones:  gh auth login
+  3. Optional: gh auth login (only needed for other private repos)
   4. Start a hunt:  opencode run --agent bugbounty "/hunt <target> <scope>"
      or in the TUI:  /hunt <target> <scope>
   5. Install the optional local tools (Burp MCP jar, proofframe, uv/kinocut) and
