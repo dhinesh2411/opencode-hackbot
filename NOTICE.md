@@ -4,6 +4,9 @@ This repository packages an OpenCode workspace for **authorized** security
 testing. The original work (installer, renderer, doctor, harness, agents,
 commands, docs, config templates) is MIT licensed — see `LICENSE`.
 
+**Scope of the MIT license.** `LICENSE` covers the original work only. It does
+not relicense the bundled skill content under `skills/` and `extras/`.
+
 ## Bundled third-party skill content
 
 The skill pack is a curated subset of publicly available community

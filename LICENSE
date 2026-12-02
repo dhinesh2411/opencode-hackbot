@@ -19,16 +19,3 @@ AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
 LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
-
---------------------------------------------------------------------------------
-THIRD-PARTY CONTENT
-
-This license applies to the original work in this repository: the installer,
-scripts, agent playbooks, commands, configuration templates, harness, and
-documentation authored for this project.
-
-The skills under `skills/` and `extras/` are assembled from publicly available
-community collections and retain the terms of their upstream projects. See
-`NOTICE.md` for the source list. Where an upstream skill carries its own
-license or attribution, that license governs that skill. If you are an author
-of bundled content and want it removed or re-attributed, open an issue.
