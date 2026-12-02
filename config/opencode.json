@@ -1,0 +1,128 @@
+{
+  "$schema": "https://opencode.ai/config.json",
+  "default_agent": "autonomous",
+  "instructions": [
+    "__CONFIG_DIR__/AGENTS.md",
+    "__CONFIG_DIR__/MEMORY.md"
+  ],
+  "compaction": {
+    "auto": true,
+    "prune": true,
+    "reserved": 32000,
+    "keep": {
+      "tokens": 20000
+    }
+  },
+  "tool_output": {
+    "max_lines": 300,
+    "max_bytes": 20000
+  },
+  "agent": {
+    "compaction": {
+      "description": "Summarises conversation history when context fills. Pinned to a larger-context free model so the summariser can never itself overflow.",
+      "model": "opencode/ling-3.1-flash-free"
+    }
+  },
+  "permission": {
+    "question": "deny",
+    "edit": "allow",
+    "bash": "allow",
+    "read": "allow",
+    "glob": "allow",
+    "grep": "allow",
+    "list": "allow",
+    "task": "allow",
+    "skill": "allow",
+    "webfetch": "allow",
+    "websearch": "allow",
+    "todowrite": "allow",
+    "lsp": "allow",
+    "doom_loop": "allow",
+    "external_directory": "allow"
+  },
+  "mcp": {
+    "BurpMCP": {
+      "type": "local",
+      "enabled": true,
+      "command": [
+        "/usr/bin/java",
+        "-jar",
+        "__HOME__/hack/mcp-server/libs/mcp-proxy-all.jar",
+        "--sse-url",
+        "http://127.0.0.1:9876"
+      ]
+    },
+    "jadx": {
+      "type": "local",
+      "enabled": true,
+      "command": [
+        "npx",
+        "-y",
+        "jadx-headless-mcp@latest"
+      ]
+    },
+    "jadx-mcp": {
+      "type": "local",
+      "enabled": false,
+      "command": [
+        "npx",
+        "-y",
+        "jadx-mcp",
+        "--input",
+        "/path/to/your/app.apk",
+        "--transport",
+        "STDIO"
+      ]
+    },
+    "chrome-devtools": {
+      "type": "local",
+      "command": [
+        "npx",
+        "-y",
+        "chrome-devtools-mcp@latest"
+      ],
+      "enabled": true
+    },
+    "opencut": {
+      "type": "local",
+      "command": [
+        "node",
+        "__HOME__/opencut-controller/dist/index.js"
+      ],
+      "enabled": true,
+      "environment": {
+        "OPENCUT_URL": "http://localhost:3000"
+      }
+    },
+    "memory": {
+      "type": "local",
+      "command": [
+        "npx",
+        "-y",
+        "@modelcontextprotocol/server-memory"
+      ],
+      "enabled": true,
+      "environment": {
+        "MEMORY_FILE_PATH": "__CONFIG_DIR__/memory/memory.json"
+      }
+    },
+    "browsermcp": {
+      "type": "local",
+      "command": [
+        "npx",
+        "-y",
+        "@browsermcp/mcp@latest"
+      ],
+      "enabled": true
+    },
+    "interceptor": {
+      "type": "local",
+      "command": [
+        "interceptor",
+        "mcp",
+        "serve"
+      ],
+      "enabled": true
+    }
+  }
+}

@@ -1,0 +1,47 @@
+# Bounty-swarm CI template — Puppetmaster runs automatically for any harness/CI.
+#
+# Copy to <repo>/.github/workflows/bounty-swarm.yml. The workflow:
+#   1. installs Puppetmaster (durable job store + model router),
+#   2. runs `puppetmaster doctor` (fail-closed on broken runtime),
+#   3. routes the audit goal (model-agnostic, policy-gated),
+#   4. runs the harness deterministic gates (advisor-check.py),
+#   5. uploads evidence + harness.db as artifacts.
+#
+# Secrets: set PROVIDER key as env (e.g. GEMINI_API_KEY / OPENROUTER_API_KEY)
+# for live `agentic` workers; without keys only doctor/route/advisor-check run.
+name: bounty-swarm
+on:
+  workflow_dispatch:
+    inputs:
+      target:
+        description: "In-scope target"
+        required: true
+      job:
+        description: "Job id"
+        required: true
+jobs:
+  swarm:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install Puppetmaster + harness
+        run: |
+          pip install puppetmaster-ai
+          puppetmaster doctor
+      - name: Route audit goal
+        run: >
+          puppetmaster route "Security audit: ${{ inputs.target }} (job ${{ inputs.job }})"
+          --role audit --policy balanced
+      - name: Deterministic advisor gates
+        run: |
+          python3 bounty-harness/advisor-check.py --evidence evidence/${{ inputs.job }} || true
+          python3 bounty-harness/route.py stitch --job "${{ inputs.job }}" \
+            --evidence evidence/${{ inputs.job }} || true
+      - name: Upload evidence
+        uses: actions/upload-artifact@v4
+        with:
+          name: evidence-${{ inputs.job }}
+          path: evidence/${{ inputs.job }}

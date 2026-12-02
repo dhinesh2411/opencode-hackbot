@@ -1,0 +1,41 @@
+# --- secrets / local state (NEVER commit) ---
+service.json
+*.pem
+*.key
+*.p12
+*.pfx
+.env
+.env.*
+auth.json
+tokens.json
+
+# --- memory: engagement knowledge graph and archives ---
+memory/memory.json
+memory-archive/
+backups/
+*.bak
+*.backup
+opencode.json1
+
+# --- sessions, logs, databases ---
+*.log
+*.db
+*.db-journal
+*.sqlite
+*.sqlite3
+__pycache__/
+*.pyc
+
+# --- dependencies / build output ---
+node_modules/
+.venv/
+venv/
+dist/
+build/
+*.egg-info/
+
+# --- editor / OS ---
+.DS_Store
+.idea/
+.vscode/
+*.swp

@@ -1,0 +1,274 @@
+[
+  {
+    "name": "CVE FFmpeg HLS",
+    "path": "Upload Insecure Files/CVE FFmpeg HLS",
+    "sha": "2741402819aeee394c036d7696d1b4f265f76235",
+    "size": 0,
+    "url": "https://api.github.com/repos/swisskyrepo/PayloadsAllTheThings/contents/Upload%20Insecure%20Files/CVE%20FFmpeg%20HLS?ref=master",
+    "html_url": "https://github.com/swisskyrepo/PayloadsAllTheThings/tree/master/Upload%20Insecure%20Files/CVE%20FFmpeg%20HLS",
+    "git_url": "https://api.github.com/repos/swisskyrepo/PayloadsAllTheThings/git/trees/2741402819aeee394c036d7696d1b4f265f76235",
+    "download_url": null,
+    "type": "dir",
+    "_links": {
+      "self": "https://api.github.com/repos/swisskyrepo/PayloadsAllTheThings/contents/Upload%20Insecure%20Files/CVE%20FFmpeg%20HLS?ref=master",
+      "git": "https://api.github.com/repos/swisskyrepo/PayloadsAllTheThings/git/trees/2741402819aeee394c036d7696d1b4f265f76235",
+      "html": "https://github.com/swisskyrepo/PayloadsAllTheThings/tree/master/Upload%20Insecure%20Files/CVE%20FFmpeg%20HLS"
+    }
+  },
+  {
+    "name": "CVE ZIP Symbolic Link",
+    "path": "Upload Insecure Files/CVE ZIP Symbolic Link",
+    "sha": "a26c237fb6431f7f58f709bc08c6dff2dc830beb",
+    "size": 0,
+    "url": "https://api.github.com/repos/swisskyrepo/PayloadsAllTheThings/contents/Upload%20Insecure%20Files/CVE%20ZIP%20Symbolic%20Link?ref=master",
+    "html_url": "https://github.com/swisskyrepo/PayloadsAllTheThings/tree/master/Upload%20Insecure%20Files/CVE%20ZIP%20Symbolic%20Link",
+    "git_url": "https://api.github.com/repos/swisskyrepo/PayloadsAllTheThings/git/trees/a26c237fb6431f7f58f709bc08c6dff2dc830beb",
+    "download_url": null,
+    "type": "dir",
+    "_links": {
+      "self": "https://api.github.com/repos/swisskyrepo/PayloadsAllTheThings/contents/Upload%20Insecure%20Files/CVE%20ZIP%20Symbolic%20Link?ref=master",
+      "git": "https://api.github.com/repos/swisskyrepo/PayloadsAllTheThings/git/trees/a26c237fb6431f7f58f709bc08c6dff2dc830beb",
+      "html": "https://github.com/swisskyrepo/PayloadsAllTheThings/tree/master/Upload%20Insecure%20Files/CVE%20ZIP%20Symbolic%20Link"
+    }
+  },
+  {
+    "name": "Configuration Apache .htaccess",
+    "path": "Upload Insecure Files/Configuration Apache .htaccess",
+    "sha": "601fae9fb5b4192d438bedb856e5dddb32be699b",
+    "size": 0,
+    "url": "https://api.github.com/repos/swisskyrepo/PayloadsAllTheThings/contents/Upload%20Insecure%20Files/Configuration%20Apache%20.htaccess?ref=master",
+    "html_url": "https://github.com/swisskyrepo/PayloadsAllTheThings/tree/master/Upload%20Insecure%20Files/Configuration%20Apache%20.htaccess",
+    "git_url": "https://api.github.com/repos/swisskyrepo/PayloadsAllTheThings/git/trees/601fae9fb5b4192d438bedb856e5dddb32be699b",
+    "download_url": null,
+    "type": "dir",
+    "_links": {
+      "self": "https://api.github.com/repos/swisskyrepo/PayloadsAllTheThings/contents/Upload%20Insecure%20Files/Configuration%20Apache%20.htaccess?ref=master",
+      "git": "https://api.github.com/repos/swisskyrepo/PayloadsAllTheThings/git/trees/601fae9fb5b4192d438bedb856e5dddb32be699b",
+      "html": "https://github.com/swisskyrepo/PayloadsAllTheThings/tree/master/Upload%20Insecure%20Files/Configuration%20Apache%20.htaccess"
+    }
+  },
+  {
+    "name": "Configuration IIS web.config",
+    "path": "Upload Insecure Files/Configuration IIS web.config",
+    "sha": "fef8af3c7073f4283a2ca6c632d6833a8e124ead",
+    "size": 0,
+    "url": "https://api.github.com/repos/swisskyrepo/PayloadsAllTheThings/contents/Upload%20Insecure%20Files/Configuration%20IIS%20web.config?ref=master",
+    "html_url": "https://github.com/swisskyrepo/PayloadsAllTheThings/tree/master/Upload%20Insecure%20Files/Configuration%20IIS%20web.config",
+    "git_url": "https://api.github.com/repos/swisskyrepo/PayloadsAllTheThings/git/trees/fef8af3c7073f4283a2ca6c632d6833a8e124ead",
+    "download_url": null,
+    "type": "dir",
+    "_links": {
+      "self": "https://api.github.com/repos/swisskyrepo/PayloadsAllTheThings/contents/Upload%20Insecure%20Files/Configuration%20IIS%20web.config?ref=master",
+      "git": "https://api.github.com/repos/swisskyrepo/PayloadsAllTheThings/git/trees/fef8af3c7073f4283a2ca6c632d6833a8e124ead",
+      "html": "https://github.com/swisskyrepo/PayloadsAllTheThings/tree/master/Upload%20Insecure%20Files/Configuration%20IIS%20web.config"
+    }
+  },
+  {
+    "name": "Configuration Python __init__.py",
+    "path": "Upload Insecure Files/Configuration Python __init__.py",
+    "sha": "6f54077f8c5a2ea5dd10f90e98a47dbf1e96c577",
+    "size": 0,
+    "url": "https://api.github.com/repos/swisskyrepo/PayloadsAllTheThings/contents/Upload%20Insecure%20Files/Configuration%20Python%20__init__.py?ref=master",
+    "html_url": "https://github.com/swisskyrepo/PayloadsAllTheThings/tree/master/Upload%20Insecure%20Files/Configuration%20Python%20__init__.py",
+    "git_url": "https://api.github.com/repos/swisskyrepo/PayloadsAllTheThings/git/trees/6f54077f8c5a2ea5dd10f90e98a47dbf1e96c577",
+    "download_url": null,
+    "type": "dir",
+    "_links": {
+      "self": "https://api.github.com/repos/swisskyrepo/PayloadsAllTheThings/contents/Upload%20Insecure%20Files/Configuration%20Python%20__init__.py?ref=master",
+      "git": "https://api.github.com/repos/swisskyrepo/PayloadsAllTheThings/git/trees/6f54077f8c5a2ea5dd10f90e98a47dbf1e96c577",
+      "html": "https://github.com/swisskyrepo/PayloadsAllTheThings/tree/master/Upload%20Insecure%20Files/Configuration%20Python%20__init__.py"
+    }
+  },
+  {
+    "name": "Configuration uwsgi.ini",
+    "path": "Upload Insecure Files/Configuration uwsgi.ini",
+    "sha": "a374143abb3ce76b1b2934ae5395bb166bc0305c",
+    "size": 0,
+    "url": "https://api.github.com/repos/swisskyrepo/PayloadsAllTheThings/contents/Upload%20Insecure%20Files/Configuration%20uwsgi.ini?ref=master",
+    "html_url": "https://github.com/swisskyrepo/PayloadsAllTheThings/tree/master/Upload%20Insecure%20Files/Configuration%20uwsgi.ini",
+    "git_url": "https://api.github.com/repos/swisskyrepo/PayloadsAllTheThings/git/trees/a374143abb3ce76b1b2934ae5395bb166bc0305c",
+    "download_url": null,
+    "type": "dir",
+    "_links": {
+      "self": "https://api.github.com/repos/swisskyrepo/PayloadsAllTheThings/contents/Upload%20Insecure%20Files/Configuration%20uwsgi.ini?ref=master",
+      "git": "https://api.github.com/repos/swisskyrepo/PayloadsAllTheThings/git/trees/a374143abb3ce76b1b2934ae5395bb166bc0305c",
+      "html": "https://github.com/swisskyrepo/PayloadsAllTheThings/tree/master/Upload%20Insecure%20Files/Configuration%20uwsgi.ini"
+    }
+  },
+  {
+    "name": "EICAR",
+    "path": "Upload Insecure Files/EICAR",
+    "sha": "dc73a751c8415773632bacfedbe88cd370f2993e",
+    "size": 0,
+    "url": "https://api.github.com/repos/swisskyrepo/PayloadsAllTheThings/contents/Upload%20Insecure%20Files/EICAR?ref=master",
+    "html_url": "https://github.com/swisskyrepo/PayloadsAllTheThings/tree/master/Upload%20Insecure%20Files/EICAR",
+    "git_url": "https://api.github.com/repos/swisskyrepo/PayloadsAllTheThings/git/trees/dc73a751c8415773632bacfedbe88cd370f2993e",
+    "download_url": null,
+    "type": "dir",
+    "_links": {
+      "self": "https://api.github.com/repos/swisskyrepo/PayloadsAllTheThings/contents/Upload%20Insecure%20Files/EICAR?ref=master",
+      "git": "https://api.github.com/repos/swisskyrepo/PayloadsAllTheThings/git/trees/dc73a751c8415773632bacfedbe88cd370f2993e",
+      "html": "https://github.com/swisskyrepo/PayloadsAllTheThings/tree/master/Upload%20Insecure%20Files/EICAR"
+    }
+  },
+  {
+    "name": "Extension ASP",
+    "path": "Upload Insecure Files/Extension ASP",
+    "sha": "9fd4853885f3a8b8f7ff215841868e88d21ad1e0",
+    "size": 0,
+    "url": "https://api.github.com/repos/swisskyrepo/PayloadsAllTheThings/contents/Upload%20Insecure%20Files/Extension%20ASP?ref=master",
+    "html_url": "https://github.com/swisskyrepo/PayloadsAllTheThings/tree/master/Upload%20Insecure%20Files/Extension%20ASP",
+    "git_url": "https://api.github.com/repos/swisskyrepo/PayloadsAllTheThings/git/trees/9fd4853885f3a8b8f7ff215841868e88d21ad1e0",
+    "download_url": null,
+    "type": "dir",
+    "_links": {
+      "self": "https://api.github.com/repos/swisskyrepo/PayloadsAllTheThings/contents/Upload%20Insecure%20Files/Extension%20ASP?ref=master",
+      "git": "https://api.github.com/repos/swisskyrepo/PayloadsAllTheThings/git/trees/9fd4853885f3a8b8f7ff215841868e88d21ad1e0",
+      "html": "https://github.com/swisskyrepo/PayloadsAllTheThings/tree/master/Upload%20Insecure%20Files/Extension%20ASP"
+    }
+  },
+  {
+    "name": "Extension HTML",
+    "path": "Upload Insecure Files/Extension HTML",
+    "sha": "63c0c53478da6c366f5c980cfdd6c74df2ae628f",
+    "size": 0,
+    "url": "https://api.github.com/repos/swisskyrepo/PayloadsAllTheThings/contents/Upload%20Insecure%20Files/Extension%20HTML?ref=master",
+    "html_url": "https://github.com/swisskyrepo/PayloadsAllTheThings/tree/master/Upload%20Insecure%20Files/Extension%20HTML",
+    "git_url": "https://api.github.com/repos/swisskyrepo/PayloadsAllTheThings/git/trees/63c0c53478da6c366f5c980cfdd6c74df2ae628f",
+    "download_url": null,
+    "type": "dir",
+    "_links": {
+      "self": "https://api.github.com/repos/swisskyrepo/PayloadsAllTheThings/contents/Upload%20Insecure%20Files/Extension%20HTML?ref=master",
+      "git": "https://api.github.com/repos/swisskyrepo/PayloadsAllTheThings/git/trees/63c0c53478da6c366f5c980cfdd6c74df2ae628f",
+      "html": "https://github.com/swisskyrepo/PayloadsAllTheThings/tree/master/Upload%20Insecure%20Files/Extension%20HTML"
+    }
+  },
+  {
+    "name": "Extension PHP",
+    "path": "Upload Insecure Files/Extension PHP",
+    "sha": "cda4e2580488e0b9c3b3cebdc785a12a41c3e97d",
+    "size": 0,
+    "url": "https://api.github.com/repos/swisskyrepo/PayloadsAllTheThings/contents/Upload%20Insecure%20Files/Extension%20PHP?ref=master",
+    "html_url": "https://github.com/swisskyrepo/PayloadsAllTheThings/tree/master/Upload%20Insecure%20Files/Extension%20PHP",
+    "git_url": "https://api.github.com/repos/swisskyrepo/PayloadsAllTheThings/git/trees/cda4e2580488e0b9c3b3cebdc785a12a41c3e97d",
+    "download_url": null,
+    "type": "dir",
+    "_links": {
+      "self": "https://api.github.com/repos/swisskyrepo/PayloadsAllTheThings/contents/Upload%20Insecure%20Files/Extension%20PHP?ref=master",
+      "git": "https://api.github.com/repos/swisskyrepo/PayloadsAllTheThings/git/trees/cda4e2580488e0b9c3b3cebdc785a12a41c3e97d",
+      "html": "https://github.com/swisskyrepo/PayloadsAllTheThings/tree/master/Upload%20Insecure%20Files/Extension%20PHP"
+    }
+  },
+  {
+    "name": "Images",
+    "path": "Upload Insecure Files/Images",
+    "sha": "f17cd4baf0382dee583a64722bb5fa08e097379b",
+    "size": 0,
+    "url": "https://api.github.com/repos/swisskyrepo/PayloadsAllTheThings/contents/Upload%20Insecure%20Files/Images?ref=master",
+    "html_url": "https://github.com/swisskyrepo/PayloadsAllTheThings/tree/master/Upload%20Insecure%20Files/Images",
+    "git_url": "https://api.github.com/repos/swisskyrepo/PayloadsAllTheThings/git/trees/f17cd4baf0382dee583a64722bb5fa08e097379b",
+    "download_url": null,
+    "type": "dir",
+    "_links": {
+      "self": "https://api.github.com/repos/swisskyrepo/PayloadsAllTheThings/contents/Upload%20Insecure%20Files/Images?ref=master",
+      "git": "https://api.github.com/repos/swisskyrepo/PayloadsAllTheThings/git/trees/f17cd4baf0382dee583a64722bb5fa08e097379b",
+      "html": "https://github.com/swisskyrepo/PayloadsAllTheThings/tree/master/Upload%20Insecure%20Files/Images"
+    }
+  },
+  {
+    "name": "Jetty RCE",
+    "path": "Upload Insecure Files/Jetty RCE",
+    "sha": "9c5814113dbbc714f2b0948717e076ee224aa184",
+    "size": 0,
+    "url": "https://api.github.com/repos/swisskyrepo/PayloadsAllTheThings/contents/Upload%20Insecure%20Files/Jetty%20RCE?ref=master",
+    "html_url": "https://github.com/swisskyrepo/PayloadsAllTheThings/tree/master/Upload%20Insecure%20Files/Jetty%20RCE",
+    "git_url": "https://api.github.com/repos/swisskyrepo/PayloadsAllTheThings/git/trees/9c5814113dbbc714f2b0948717e076ee224aa184",
+    "download_url": null,
+    "type": "dir",
+    "_links": {
+      "self": "https://api.github.com/repos/swisskyrepo/PayloadsAllTheThings/contents/Upload%20Insecure%20Files/Jetty%20RCE?ref=master",
+      "git": "https://api.github.com/repos/swisskyrepo/PayloadsAllTheThings/git/trees/9c5814113dbbc714f2b0948717e076ee224aa184",
+      "html": "https://github.com/swisskyrepo/PayloadsAllTheThings/tree/master/Upload%20Insecure%20Files/Jetty%20RCE"
+    }
+  },
+  {
+    "name": "Picture Compression",
+    "path": "Upload Insecure Files/Picture Compression",
+    "sha": "43299416055d8cc1328df1044701f9621e9dcd74",
+    "size": 0,
+    "url": "https://api.github.com/repos/swisskyrepo/PayloadsAllTheThings/contents/Upload%20Insecure%20Files/Picture%20Compression?ref=master",
+    "html_url": "https://github.com/swisskyrepo/PayloadsAllTheThings/tree/master/Upload%20Insecure%20Files/Picture%20Compression",
+    "git_url": "https://api.github.com/repos/swisskyrepo/PayloadsAllTheThings/git/trees/43299416055d8cc1328df1044701f9621e9dcd74",
+    "download_url": null,
+    "type": "dir",
+    "_links": {
+      "self": "https://api.github.com/repos/swisskyrepo/PayloadsAllTheThings/contents/Upload%20Insecure%20Files/Picture%20Compression?ref=master",
+      "git": "https://api.github.com/repos/swisskyrepo/PayloadsAllTheThings/git/trees/43299416055d8cc1328df1044701f9621e9dcd74",
+      "html": "https://github.com/swisskyrepo/PayloadsAllTheThings/tree/master/Upload%20Insecure%20Files/Picture%20Compression"
+    }
+  },
+  {
+    "name": "Picture ImageMagick",
+    "path": "Upload Insecure Files/Picture ImageMagick",
+    "sha": "10152ad5ee15a13dd256e6c52eaafadd7a2d2525",
+    "size": 0,
+    "url": "https://api.github.com/repos/swisskyrepo/PayloadsAllTheThings/contents/Upload%20Insecure%20Files/Picture%20ImageMagick?ref=master",
+    "html_url": "https://github.com/swisskyrepo/PayloadsAllTheThings/tree/master/Upload%20Insecure%20Files/Picture%20ImageMagick",
+    "git_url": "https://api.github.com/repos/swisskyrepo/PayloadsAllTheThings/git/trees/10152ad5ee15a13dd256e6c52eaafadd7a2d2525",
+    "download_url": null,
+    "type": "dir",
+    "_links": {
+      "self": "https://api.github.com/repos/swisskyrepo/PayloadsAllTheThings/contents/Upload%20Insecure%20Files/Picture%20ImageMagick?ref=master",
+      "git": "https://api.github.com/repos/swisskyrepo/PayloadsAllTheThings/git/trees/10152ad5ee15a13dd256e6c52eaafadd7a2d2525",
+      "html": "https://github.com/swisskyrepo/PayloadsAllTheThings/tree/master/Upload%20Insecure%20Files/Picture%20ImageMagick"
+    }
+  },
+  {
+    "name": "Picture Metadata",
+    "path": "Upload Insecure Files/Picture Metadata",
+    "sha": "e6dbfcd8dd2c58e905b2b51fb1106b4dc713f094",
+    "size": 0,
+    "url": "https://api.github.com/repos/swisskyrepo/PayloadsAllTheThings/contents/Upload%20Insecure%20Files/Picture%20Metadata?ref=master",
+    "html_url": "https://github.com/swisskyrepo/PayloadsAllTheThings/tree/master/Upload%20Insecure%20Files/Picture%20Metadata",
+    "git_url": "https://api.github.com/repos/swisskyrepo/PayloadsAllTheThings/git/trees/e6dbfcd8dd2c58e905b2b51fb1106b4dc713f094",
+    "download_url": null,
+    "type": "dir",
+    "_links": {
+      "self": "https://api.github.com/repos/swisskyrepo/PayloadsAllTheThings/contents/Upload%20Insecure%20Files/Picture%20Metadata?ref=master",
+      "git": "https://api.github.com/repos/swisskyrepo/PayloadsAllTheThings/git/trees/e6dbfcd8dd2c58e905b2b51fb1106b4dc713f094",
+      "html": "https://github.com/swisskyrepo/PayloadsAllTheThings/tree/master/Upload%20Insecure%20Files/Picture%20Metadata"
+    }
+  },
+  {
+    "name": "README.md",
+    "path": "Upload Insecure Files/README.md",
+    "sha": "c8c86e45e5eb26d1066c92ce274e85df2d4b6817",
+    "size": 20082,
+    "url": "https://api.github.com/repos/swisskyrepo/PayloadsAllTheThings/contents/Upload%20Insecure%20Files/README.md?ref=master",
+    "html_url": "https://github.com/swisskyrepo/PayloadsAllTheThings/blob/master/Upload%20Insecure%20Files/README.md",
+    "git_url": "https://api.github.com/repos/swisskyrepo/PayloadsAllTheThings/git/blobs/c8c86e45e5eb26d1066c92ce274e85df2d4b6817",
+    "download_url": "https://raw.githubusercontent.com/swisskyrepo/PayloadsAllTheThings/master/Upload%20Insecure%20Files/README.md",
+    "type": "file",
+    "_links": {
+      "self": "https://api.github.com/repos/swisskyrepo/PayloadsAllTheThings/contents/Upload%20Insecure%20Files/README.md?ref=master",
+      "git": "https://api.github.com/repos/swisskyrepo/PayloadsAllTheThings/git/blobs/c8c86e45e5eb26d1066c92ce274e85df2d4b6817",
+      "html": "https://github.com/swisskyrepo/PayloadsAllTheThings/blob/master/Upload%20Insecure%20Files/README.md"
+    }
+  },
+  {
+    "name": "Server Side Include",
+    "path": "Upload Insecure Files/Server Side Include",
+    "sha": "1d77e45aa8e1b54b43af1aeeac68619b7b71497d",
+    "size": 0,
+    "url": "https://api.github.com/repos/swisskyrepo/PayloadsAllTheThings/contents/Upload%20Insecure%20Files/Server%20Side%20Include?ref=master",
+    "html_url": "https://github.com/swisskyrepo/PayloadsAllTheThings/tree/master/Upload%20Insecure%20Files/Server%20Side%20Include",
+    "git_url": "https://api.github.com/repos/swisskyrepo/PayloadsAllTheThings/git/trees/1d77e45aa8e1b54b43af1aeeac68619b7b71497d",
+    "download_url": null,
+    "type": "dir",
+    "_links": {
+      "self": "https://api.github.com/repos/swisskyrepo/PayloadsAllTheThings/contents/Upload%20Insecure%20Files/Server%20Side%20Include?ref=master",
+      "git": "https://api.github.com/repos/swisskyrepo/PayloadsAllTheThings/git/trees/1d77e45aa8e1b54b43af1aeeac68619b7b71497d",
+      "html": "https://github.com/swisskyrepo/PayloadsAllTheThings/tree/master/Upload%20Insecure%20Files/Server%20Side%20Include"
+    }
+  }
+]

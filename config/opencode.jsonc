@@ -1,0 +1,53 @@
+{
+  "$schema": "https://opencode.ai/config.json",
+  "mcp": {
+    "kinocut": {
+      "type": "local",
+      "command": [
+        "uvx",
+        "--from",
+        "kinocut",
+        "kino"
+      ]
+    },
+    "servers": {
+      "rea": {
+        "type": "local",
+        "command": [
+          "npx",
+          "-y",
+          "rea-agents@6.7.0",
+          "mcp"
+        ],
+        "environment": {
+          "REA_MCP_OUTPUT_SCHEMA_PROFILE": "off",
+          "REA_JADX_MCP_JAR": "__HOME__/.local/share/rea-tools/jadx-headless-mcp-0.7.1-all.jar"
+        },
+        "codemode": true,
+        "timeout": {
+          "startup": 120000,
+          "catalog": 180000,
+          "execution": 1800000
+        }
+      },
+      "proofframe": {
+        "type": "local",
+        "command": [
+          "__HOME__/mcp/proofframe-mcp/.venv/bin/python",
+          "__HOME__/mcp/proofframe-mcp/server.py"
+        ],
+        "cwd": "__HOME__/mcp/proofframe-mcp",
+        "environment": {
+          "PROOFFRAME_OUTPUT": "__HOME__/Pictures/ProofFrame"
+        },
+        "protocol": "legacy",
+        "codemode": true,
+        "timeout": {
+          "startup": 20000,
+          "catalog": 30000,
+          "execution": 180000
+        }
+      }
+    }
+  }
+}
