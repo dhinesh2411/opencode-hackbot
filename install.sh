@@ -204,8 +204,12 @@ fi
 
 # ---------------------------------------------------------------- post
 if ((FULL_SKILLS)); then
-  say "Restoring the full original skill catalog (network)"
-  "$REPO_DIR/scripts/restore-full-skills.sh" --yes || warn "full skill restore failed; curated pack is still installed"
+  if ((DRY_RUN)); then
+    say "Would restore the full original skill catalog (network)"
+  else
+    say "Restoring the full original skill catalog (network)"
+    "$REPO_DIR/scripts/restore-full-skills.sh" --yes || warn "full skill restore failed; curated pack is still installed"
+  fi
 fi
 
 if ((!DRY_RUN)); then
