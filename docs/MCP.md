@@ -2,9 +2,9 @@
 
 OpenCode reads both config files from `~/.config/opencode/`:
 
-- `opencode.json` — flat `mcp.<name>` entries (core servers)
-- `opencode.jsonc` — `mcp.kinocut` plus the `mcp.servers.<name>` V2 layout
-  (`rea`, `proofframe`)
+- `opencode.json` — flat `mcp.<name>` entries (core + browser/evidence servers)
+- `opencode.jsonc` — `mcp.servers.<name>` V2 layout (`reburp`, `rea`,
+  `proofframe`)
 
 All servers are **local** (`type: "local"`). No hosted MCP or API token is
 embedded in this repo.
@@ -18,9 +18,10 @@ embedded in this repo.
 | `chrome-devtools` | `opencode.json` | `npx -y chrome-devtools-mcp@latest` | Node + Chrome | enabled |
 | `browsermcp` | `opencode.json` | `npx -y @browsermcp/mcp@latest` | Node + Chrome extension | enabled |
 | `BurpMCP` | `opencode.json` | `java -jar <jar> --sse-url http://127.0.0.1:9876` | Java + PortSwigger MCP + running Burp | auto-disabled if jar missing |
-| `opencut` | `opencode.json` | `node ~/opencut-controller/dist/index.js` | built controller | auto-disabled if dist missing |
+| `playwright` | `opencode.json` | `npx -y @playwright/mcp@latest` | Node + Chromium browser | enabled if `npx` exists |
+| `screenshot` | `opencode.json` | `uvx --with 'mcp<2' mcp-screenshot-server` | `uv` + X11 display (capture only) | enabled if `uvx` exists |
 | `interceptor` | `opencode.json` | `interceptor mcp serve` | Interceptor CLI | auto-disabled if CLI not on PATH |
-| `kinocut` | `opencode.jsonc` | `uvx --from kinocut kino` | `uv` | auto-disabled if `uvx` missing |
+| `reburp` | `opencode.jsonc` | `uvx mcp-openapi-proxy` (OpenAPI → MCP bridge) | `uv` + Burp with the reburp extension | enabled if `uvx` exists; empty catalog until reburp answers |
 | `rea` | `opencode.jsonc` | `npx -y rea-agents@6.7.0 mcp` | Node; JADX jar optional | enabled if `npx` exists |
 | `proofframe` | `opencode.jsonc` | `<venv>/bin/python server.py` | local ProoFrame checkout | auto-disabled if path missing |
 
@@ -72,14 +73,74 @@ Install the Interceptor CLI and browser extension, then either keep
 `"interceptor mcp serve"` enabled or set `"enabled": false`. The template leaves
 it enabled only if the `interceptor` binary is on PATH.
 
-### kinocut (video)
+### playwright (real-browser automation)
+
+`npx` fetches the server on first use; the browser binaries are a separate
+download:
 
 ```bash
-curl -LsSf https://astral.sh/uv/install.sh | sh
-uv tool install kinocut        # provides kinocut; uvx can run it directly
+npx -y @playwright/mcp@latest            # 25 tools: navigate, click, snapshot, network, screenshot
+npx playwright install chromium          # once, ~150 MB
 ```
 
-Used by the optional video pack (`./install.sh --with-video`).
+It launches a persistent Chromium profile by default (logins survive restarts).
+Add `--headless` to the `command` array for headless runs, or `--isolated` to
+drop state between sessions. Use it when BrowserMCP needs a per-tab click, when
+you need a clean browser profile, or for DOM/CORS/clickjacking validation.
+
+### screenshot (capture + annotation)
+
+```bash
+uvx --with 'mcp<2' mcp-screenshot-server
+```
+
+`mcp<2` is pinned because the package still imports `mcp.server.fastmcp`, which
+MCP SDK 2.x removed (upstream 0.1.0 has no upper bound). Without the pin the
+server exits with `ModuleNotFoundError`.
+
+35 tools: `capture_screenshot` (fullscreen / region / window), `load_image`,
+`annotate` / `batch_annotate` / `label_regions`, `add_box` / `add_line` /
+`add_arrow` / `add_text` / `add_numbered_callout`, `blur_region`, `crop_image`,
+`quick_save`, `save_image`.
+
+Capture uses PIL `ImageGrab`, so it needs a display: X11 (`DISPLAY=:0`, WSLg on
+Windows 11). On a headless host, skip `capture_screenshot` and feed it an
+existing file with `load_image` (e.g. a Playwright or chrome-devtools
+screenshot), then annotate. Annotations never touch the original unless you
+`save_image` over it — prefer `quick_save` and keep originals for PoC evidence.
+
+### reburp (Burp REST API → MCP)
+
+Reburp is a Burp extension that exposes the Montoya API as a local REST API plus
+an OpenAPI spec. It is **not** an MCP server; the template bridges it with
+`mcp-openapi-proxy`:
+
+```bash
+# 1. grab the jar that matches your Burp from github.com/forefy/reburp/releases
+#    (1.0.x needs Burp 2025.12+; 1.1.x needs Burp 2026.7+)
+# 2. Burp -> Extensions -> Add -> Java -> select the jar
+# 3. verify the listener (default 127.0.0.1:9090)
+curl -s http://127.0.0.1:9090/api/status
+curl -s http://127.0.0.1:9090/openapi.json | head -c 200   # spec fetched at startup
+```
+
+| Env var | Value | Why |
+|---|---|---|
+| `OPENAPI_SPEC_URL` | `http://127.0.0.1:9090/openapi.json` | spec the bridge turns into tools |
+| `SERVER_URL_OVERRIDE` | `http://127.0.0.1:9090` | reburp declares `servers: [{"url": "."}]`; the bridge needs an absolute base |
+| `MCP_SERVER_NAME` | `reburp` | avoids a generic `openapi-proxy` identity |
+
+`codemode: true` keeps the large Montoya catalog cheap: only a few tools are
+listed and the rest are reached through `search`. Swagger UI lives at
+`/docs`. Start Burp + reburp **before** OpenCode: the spec is read at startup.
+If reburp is down the server still connects but exposes 0 tools (no crash);
+start it and restart OpenCode.
+
+WSL: Burp runs on Windows, so `127.0.0.1:9090` is the wrong side. With the
+reburp forwarder, set **both** URLs to the forwarded base (for example
+`http://<wsl-host>:19090`). `127.0.0.1:9090` is correct only with WSL mirrored
+networking. See `~/reburp/reburp-wsl.sh` for the forwarder and
+`REBURP_BASE_URL`.
 
 ### rea (reverse engineering)
 
@@ -108,17 +169,6 @@ mkdir -p ~/Pictures/ProofFrame
 Keep the checkout at `~/mcp/proofframe-mcp` (or edit the three paths in
 `opencode.jsonc`: `command[0]`, `command[1]`, `cwd`). Used for byte-exact PoC
 evidence capture; it is optional for hunting.
-
-### opencut (video)
-
-```bash
-git clone https://github.com/JXUE0/opencut-controller.git ~/opencut-controller
-cd ~/opencut-controller
-npm install && npm run build
-```
-
-Needs the OpenCut app at `http://localhost:3000` (see `environment.OPENCUT_URL`).
-Not needed for bug bounty.
 
 ## Security notes
 

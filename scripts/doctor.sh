@@ -25,7 +25,7 @@ for t in git gh python3 node npx; do
   if have "$t"; then ok "$t $(command -v "$t")"; else bad "$t missing"; fi
 done
 for t in uv uvx java; do
-  if have "$t"; then ok "$t $(command -v "$t")"; else miss "$t missing (optional: kinocut / Burp MCP)"; fi
+  if have "$t"; then ok "$t $(command -v "$t")"; else miss "$t missing (optional: Burp MCP, reburp, screenshot MCP)"; fi
 done
 
 echo

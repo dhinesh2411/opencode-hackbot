@@ -10,11 +10,11 @@ audit each step.
 |---|---|---|
 | `opencode` v2 | the agent | `curl -fsSL https://opencode.ai/v2/install \| bash` |
 | `python3` | config rendering, memory MCP, harness | `sudo apt install python3` |
-| `node` + `npx` | MCP servers (jadx, browsermcp, chrome-devtools, memory) | `sudo apt install nodejs npm` |
+| `node` + `npx` | MCP servers (jadx, browsermcp, chrome-devtools, playwright, memory) | `sudo apt install nodejs npm` |
 | `git` | clone | `sudo apt install git` |
 | `gh` | optional convenience | `sudo apt install gh && gh auth login` |
-| `java` | Burp MCP (optional) | `sudo apt install openjdk-21-jre-headless` |
-| `uv` | Kinocut (optional) | `curl -LsSf https://astral.sh/uv/install.sh \| sh` |
+| `java` | Burp MCP + reburp (optional) | `sudo apt install openjdk-21-jre-headless` |
+| `uv` | reburp bridge + screenshot MCP (optional) | `curl -LsSf https://astral.sh/uv/install.sh \| sh` |
 
 Connect a model inside OpenCode with `/connect` after installation.
 

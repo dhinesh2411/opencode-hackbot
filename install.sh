@@ -226,8 +226,9 @@ Done. Next steps:
   3. Optional: gh auth login (only needed for other private repos)
   4. Start a hunt:  opencode run --agent bugbounty "/hunt <target> <scope>"
      or in the TUI:  /hunt <target> <scope>
-  5. Install the optional local tools (Burp MCP jar, proofframe, uv/kinocut) and
-     re-enable their MCP entries in $TARGET/opencode.json[c]:
+  5. Install the optional local tools (Burp MCP jar, reburp jar, proofframe,
+     Playwright browsers) and re-enable their MCP entries in
+     $TARGET/opencode.json[c]:
        $REPO_DIR/scripts/doctor.sh
 EOF
 if [[ -d "$BACKUP_DIR" ]]; then

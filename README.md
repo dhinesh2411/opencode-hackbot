@@ -21,7 +21,7 @@ without rebuilding configs by hand.
 | Path | What it is |
 |---|---|
 | `config/opencode.json` | Main config: permissions, compaction, MCP servers, memory MCP |
-| `config/opencode.jsonc` | Optional MCPs (kinocut, rea, proofframe) |
+| `config/opencode.jsonc` | Optional MCPs (reburp, rea, proofframe) |
 | `config/cli.json` | TUI preferences |
 | `config/AGENTS.md` | Global autonomous-agent rules + memory protocol + security routing |
 | `config/MEMORY.md` | **Sanitized** memory template (no engagements, no findings) |
@@ -58,11 +58,13 @@ only if you do not already have one.
 
 - `gh` — convenience for cloning / opening the repo
 - `java` — Burp MCP bridge
-- `uv`/`uvx` — Kinocut video MCP
+- `uv`/`uvx` — `reburp` bridge and `screenshot` MCP
+- Chromium via `npx playwright install chromium` — `playwright` MCP
 - Chrome + BrowserMCP extension — `browsermcp`
 - Interceptor CLI — `interceptor` MCP
 - a local ProoFrame MCP checkout — `proofframe` MCP
 - a Burp Suite install with the PortSwigger MCP extension — `BurpMCP`
+- a Burp Suite install with the reburp extension (REST API on `127.0.0.1:9090`) — `reburp`
 
 ---
 
@@ -272,9 +274,10 @@ Full details and install hints: [`docs/MCP.md`](docs/MCP.md).
 | `chrome-devtools` | enabled | Node/npx |
 | `browsermcp` | enabled | Node/npx + Chrome extension |
 | `BurpMCP` | enabled if jar exists | Java + PortSwigger MCP jar + Burp running |
-| `opencut` | enabled if built | `~/opencut-controller/dist/index.js` (video) |
+| `playwright` | enabled if `npx` exists | Node + `npx playwright install chromium` |
+| `screenshot` | enabled if `uvx` exists | `uv` + display for capture (annotation works headless) |
 | `interceptor` | enabled if CLI exists | Interceptor CLI |
-| `kinocut` | enabled if `uvx` exists | `uv` (video) |
+| `reburp` | enabled if `uvx` exists | Burp + reburp extension + `mcp-openapi-proxy` bridge |
 | `rea` | enabled if `npx` exists | Node; JADX jar optional |
 | `proofframe` | enabled if venv exists | local ProoFrame checkout (PoC evidence) |
 

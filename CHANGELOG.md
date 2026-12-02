@@ -1,5 +1,28 @@
 # Changelog
 
+## v1.1.0 — 2026-12-02
+
+MCP set refresh: dropped the two video servers, added browser automation,
+screenshot annotation and a Burp REST bridge.
+
+### Changed
+- Removed `kinocut` and `opencut` from both config files. Video work now uses
+  `ffmpeg` (and the optional `extras/` skill pack); no video MCP ships enabled.
+- `opencode.json` gains `playwright` (`npx -y @playwright/mcp@latest`, 25 tools)
+  and `screenshot` (`uvx --with 'mcp<2' mcp-screenshot-server`, 35 tools for
+  capture plus boxes/arrows/text/blur annotation).
+- `opencode.jsonc` gains `reburp` under `mcp.servers`: `uvx mcp-openapi-proxy`
+  bridges reburp's OpenAPI spec (Burp Montoya API) into MCP tools, with
+  `OPENAPI_SPEC_URL`, `SERVER_URL_OVERRIDE` (reburp declares `servers: [{"url":
+  "."}]`) and `MCP_SERVER_NAME`, plus `codemode` to keep the large catalog cheap.
+- `docs/MCP.md`, `README.md`, `agents/bugbounty.md`, `scripts/doctor.sh` and the
+  installer's next-steps text updated for the new set.
+
+### Fixed
+- `mcp-screenshot-server` 0.1.0 crashes on MCP SDK 2.x
+  (`ModuleNotFoundError: mcp.server.fastmcp`); the config pins `mcp<2` through
+  `uvx --with`.
+
 ## v1.0.0 — 2026-12-02
 
 First public release.

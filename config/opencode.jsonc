@@ -1,16 +1,25 @@
 {
   "$schema": "https://opencode.ai/config.json",
   "mcp": {
-    "kinocut": {
-      "type": "local",
-      "command": [
-        "uvx",
-        "--from",
-        "kinocut",
-        "kino"
-      ]
-    },
     "servers": {
+      "reburp": {
+        "type": "local",
+        "command": [
+          "uvx",
+          "mcp-openapi-proxy"
+        ],
+        "environment": {
+          "OPENAPI_SPEC_URL": "http://127.0.0.1:9090/openapi.json",
+          "SERVER_URL_OVERRIDE": "http://127.0.0.1:9090",
+          "MCP_SERVER_NAME": "reburp"
+        },
+        "codemode": true,
+        "timeout": {
+          "startup": 60000,
+          "catalog": 30000,
+          "execution": 120000
+        }
+      },
       "rea": {
         "type": "local",
         "command": [

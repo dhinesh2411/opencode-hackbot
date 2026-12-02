@@ -83,16 +83,24 @@
       ],
       "enabled": true
     },
-    "opencut": {
+    "playwright": {
       "type": "local",
       "command": [
-        "node",
-        "__HOME__/opencut-controller/dist/index.js"
+        "npx",
+        "-y",
+        "@playwright/mcp@latest"
       ],
-      "enabled": true,
-      "environment": {
-        "OPENCUT_URL": "http://localhost:3000"
-      }
+      "enabled": true
+    },
+    "screenshot": {
+      "type": "local",
+      "command": [
+        "uvx",
+        "--with",
+        "mcp<2",
+        "mcp-screenshot-server"
+      ],
+      "enabled": true
     },
     "memory": {
       "type": "local",
